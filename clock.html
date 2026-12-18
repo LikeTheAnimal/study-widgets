@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clock</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F4;--ink:#14262E;--muted:#5C7079}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1A1F;--ink:#E6EEF1;--muted:#8DA3AD;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.place{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.time{font-size:clamp(2.6rem,18vw,5rem);font-weight:800;letter-spacing:-.02em;line-height:1;margin:0}
+.time span{color:var(--muted);font-weight:600;font-size:.45em;margin-left:6px}
+.date{font-size:clamp(.95rem,4vw,1.15rem);font-weight:600;margin:10px 0 0}
+</style>
+</head>
+<body>
+<p class="place">Johannesburg (SAST)</p>
+<p class="time" id="time">--:--<span>--</span></p>
+<p class="date" id="date"></p>
+<script>
+(function(){
+  var TZ="Africa/Johannesburg";
+  var tf=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  var df=new Intl.DateTimeFormat("en-ZA",{timeZone:TZ,weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  function tick(){var n=new Date(),p=tf.format(n).split(":");
+    document.getElementById("time").innerHTML=p[0]+":"+p[1]+"<span>"+p[2]+"</span>";
+    document.getElementById("date").textContent=df.format(n)}
+  tick();setInterval(tick,500);
+})();
+</script>
+</body>
+</html>
